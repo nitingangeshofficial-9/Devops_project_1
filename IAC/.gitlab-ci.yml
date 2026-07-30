@@ -1,4 +1,20 @@
+stages:
+  - deploy
+
 default:
+  image: amazon/aws-cli:latest
+
   id_tokens:
     AWS_ID_TOKEN:
       aud: https://gitlab.com
+
+deploy:
+  stage: deploy
+
+  script:
+    - echo "Getting temporary credentials"
+
+    - aws sts assume-role-with-web-identity \
+        --role-arn arn:aws:iam::123456789012:role/GitLabTerraformRole \
+        --role-session-name gitlab-session \
+        --web-identity-token "$AWS_ID_TOKEN"
