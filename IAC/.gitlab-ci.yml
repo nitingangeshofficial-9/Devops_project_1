@@ -1,0 +1,4 @@
+default:
+  id_tokens:
+    AWS_ID_TOKEN:
+      aud: https://gitlab.com
